@@ -360,6 +360,20 @@ Wenn **EXISTIERT** → Kay fragen, in dieser Reihenfolge:
 Es gibt **kein** `locked`-Feld mehr (frühere Idee, verworfen) — dieser Dialog am Anfang ersetzt
 es: die Entscheidung "anfassen oder nicht" liegt bei Kay, pro Lauf, nicht pro Slide fest codiert.
 
+**Schritt 0b — Schema-Referenz lesen, bevor die erste Slide entsteht (Pflicht seit 2026-08-28):**
+`build-pipeline.md`, Abschnitte **1c (Content-Item-Schema)** und **1d (Title- und Closing-Slides)**.
+Der Renderer liest feste Feldnamen und wirft bei falschen meist **keinen** Fehler, sondern rendert
+still das Falsche. Die vier Fehler, die im Telefonica-Case alle gleichzeitig auftraten und je eine
+Korrekturrunde kosteten:
+
+- `meta:` statt `view_meta:` — Block wird still ignoriert, Views haben keine Metadaten
+- `chart_refs.source` mit `img/`-Präfix — ergibt `img/img/…`, alle Charts tot
+- `layout: image_left` auf der Slide statt auf dem `chart_refs`-Item — Chart über volle Breite
+- Closing ohne `layout: split` und als drei getrennte Slides statt einer gemeinsamen
+
+Dazu: `statement` braucht `layout: wide` für volle Breite, und Text neben einem Chart gehört in die
+`caption` des Charts, nicht in ein eigenes `statement`.
+
 **Schritt 1 — Kontext lesen:**
 - `public/md/portfolio.md` (Fakten, Findings, These, Recommendations)
 - Notebooks, wo `portfolio.md` nicht genug Detail für eine gute Slide hergibt

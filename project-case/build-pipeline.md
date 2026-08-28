@@ -217,6 +217,85 @@ beschreiben ein nie erreichtes Ziel, nicht den Ist-Zustand).
 
 ---
 
+### 1c. Content-Item-Schema — Feldnamen exakt (Stand 2026-08-28)
+
+Der Renderer (`generate_html_from_json.py`) liest **feste** Feldnamen. Ein falscher Name wirft
+meistens keinen Fehler, sondern rendert still das Falsche oder gar nichts. Diese Tabelle ist die
+verbindliche Referenz beim Schreiben von `slides.yaml`.
+
+| `type` | Pflichtfelder | Häufiger Fehler |
+|:---|:---|:---|
+| `figures` | `items: [{value, label, sentiment}]` | — |
+| `statement` | `text`; optional `layout: wide` oder `layout: lead_copy` + `copy` | **ohne `layout: wide` bleibt der Text auf 860px gekappt** statt volle Breite |
+| `comparison_table` | `columns: [...]`, `rows: [{cells: [...], highlight: bool}]` | `headers:` statt `columns:` · Zeilen als reine Listen statt `cells:` → `AttributeError: 'list' object has no attribute 'get'` |
+| `box_grid` | `items: [{text, highlight}]` oder reine Strings | `title:`/`sentiment:` gibt es **nicht** — Titel per `<strong>…</strong><br>` in `text` |
+| `recommendations` | `items: [{category, title, points: [...]}]` | `text:` statt `points:` → Karte bleibt leer |
+| `contrasts` | `items: [{topic, assumption, finding}]` | `label`/`value` → beide Spalten leer |
+| `sections` | `items: [{label, points: [...]}]`; optional `layout: columns\|text`, `numbered` | — |
+| `chart_refs` | `items: [{source, label, caption}]`; optional `layout: image_left\|image_right`, `width` | siehe die zwei Punkte unten |
+| `agenda` | `items: [...]` | — |
+
+**Zwei Fallstricke bei `chart_refs`, beide teuer:**
+
+1. **`source` ist nur der Dateiname.** `_img_src()` setzt `img/` selbst davor und ergänzt `.png`,
+   wenn keine Endung da ist. `source: "img/chart.png"` erzeugt `img/img/chart.png` — alle Charts tot,
+   ohne Fehlermeldung. Richtig: `source: chart` oder `source: "chart.png"`.
+2. **`layout: image_left` gehört auf das `chart_refs`-Item, nicht auf die Slide.** Auf Slide-Ebene
+   greift die Regel nicht, dann rendert der Chart über die volle Breite und alles Weitere darunter
+   statt daneben.
+
+**Text neben einem Chart gehört in die `caption`, nicht in ein eigenes `statement`.** Bei
+`image_left`/`image_right` rendert der Renderer die `caption` als normalen Absatz in die Textspalte
+(`.chart-cols-caption`), optional gefolgt von `bullets`. Ein zusätzliches `statement` daneben wird
+zwar mitgerendert, wirkt aber als zentriertes Zitat neben einem Bild deplatziert und zu lang
+(Kay-Feedback 2026-08-28). Absätze in der Caption per `<br><br>` trennen.
+
+### 1d. Title- und Closing-Slides — was einheitlich sein muss
+
+**Eine gemeinsame Closing-Slide für alle Views**, nicht drei getrennte:
+
+```yaml
+- id: ende-closing
+  views: [overview, storyview, techview]
+  role: closing
+  layout: split                      # ← ohne split kein Zwei-Spalten-Abbinder
+  title: "<Projektname>"
+  subtitle: "<Zeile 1><br><Zeile 2>"
+  closing_primary_link: {label: "Notebooks durchsuchen", href: "../notebooks/", target: "_blank"}
+  closing_extra_links:
+    - {label: "LinkedIn-Profil", href: "https://www.linkedin.com/in/kaywiegand/", target: "_blank"}
+  content:
+    - type: statement
+      layout: lead_copy
+      text: "<Kernaussage>"
+      copy: "<zwei bis drei Sätze>"
+```
+
+`role: closing` **plus** `layout: split` ergibt die Kopfzone wie auf der Title-Slide und darunter
+zwei Spalten, Text links, Links rechts. Ohne `layout: split` fällt die Slide auf eine einspaltige
+Variante zurück.
+
+**Titel und Sublines müssen an vier Stellen identisch sein** (Kay-Feedback 2026-08-28 — die
+Abweichung fällt sofort auf, weil man beim Durchklicken Hub → Title → Ende direkt vergleicht):
+
+| Stelle | Quelle in `slides.yaml` / `portfolio.md` |
+|:---|:---|
+| Hub `<h1>` | `portfolio.md` → `name` |
+| Hub Zeile 1 | `hub.tagline` |
+| Hub Zeile 2 | `hub.subtitle` + `" | "` + `portfolio.md` → `period` |
+| Title-Slide je View | `subtitle:` als **Liste** mit zwei Einträgen |
+| Closing-Slide | `subtitle:` als **String** mit `<br>` zwischen den Zeilen |
+
+Praktisch heißt das: `hub.tagline` = Zeile 1, `hub.subtitle` + `period` ergeben zusammen Zeile 2,
+und beide Zeilen tauchen wortgleich in den Title-Slides und der Closing-Slide auf. Die drei
+Title-Slides dürfen sich in den **KPIs** unterscheiden (je View andere Kennzahlen), **nicht** in
+Titel und Subline.
+
+**Kopfzone Title vs. Closing ist identisch gestylt** (`slides.css`: beide `font-weight: 100`).
+Ein Gewichtsunterschied dort ist ein Fehler, kein Gestaltungsmittel.
+
+---
+
 ### 2. Build-Scripts
 
 **Alle Scripts liegen im Skill** (`{SKILL_ROOT}/scripts/`),
