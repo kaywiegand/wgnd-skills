@@ -60,9 +60,14 @@ public/index.html                 ← Pflicht — Hub (Landing + Navigation zu d
 ```
 Prüfe zusätzlich:
 - Enthält eine Projekt-Beschreibung (Pitch/Einstieg — nicht leer)
-- Dateigröße > 50 KB (`ls -lh public/index.html`) — zu klein = Inhalt fehlt
-- Enthält mind. 1 `<img`-Tag — Key Visual eingebettet?
 - Verlinkt die View-Seiten (storyview/overview/techview)
+
+**Entfernt am 2026-08-28 (Kay):** Die früheren Kriterien „Dateigröße > 50 KB" und „mind. 1
+`<img`-Tag" sind gestrichen. Beide sagen nichts über Qualität aus und wurden von **keinem**
+Projekt erfüllt — der aktuelle Hub aus `index-template.html` ist bei allen fünf aufbereiteten
+Projekten rund 12 KB groß und bindet bewusst kein Bild ein. Ein Kriterium, das jedes Projekt
+als kaputt meldet, macht den Check wertlos. Geprüft wird nur noch: **Hub existiert, ist nicht
+leer, verlinkt die Views.**
 
 **Optional aber wichtig (⚠️ wenn fehlt):**
 ```
