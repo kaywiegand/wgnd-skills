@@ -217,6 +217,41 @@ beschreiben ein nie erreichtes Ziel, nicht den Ist-Zustand).
 
 ---
 
+### 1b-bis. Schema-Prüfung — `validate_slides.py` (seit 2026-08-28)
+
+`scripts/validate_slides.py` prüft `slides.yaml` gegen das, was der Renderer wirklich versteht,
+und **bricht den Build ab**, wenn etwas nicht stimmt. `generate_json_from_slides.py` ruft es als
+ersten Schritt selbst auf — man kommt also auch dann nicht daran vorbei, wenn man die Scripts
+einzeln statt über die Pipeline startet.
+
+Hintergrund (Kay 2026-08-28): Die Regeln in 1c/1d standen schon in dieser Datei, wurden beim
+Schreiben einer `slides.yaml` aber nicht gelesen — eine Doku, die der gerade ausgeführte Schritt
+nicht namentlich nennt, wird übersprungen. Prosa-Regeln verrotten, ein Tor nicht.
+
+Geprüft wird unter anderem:
+
+| Fehler | Reaktion |
+|:---|:---|
+| `meta:` statt `view_meta:` | Fehler |
+| `chart_refs.source` mit `img/`-Präfix, oder Bilddatei fehlt | Fehler |
+| `layout: image_left` auf der Slide statt auf dem Item | Fehler |
+| `comparison_table` mit `headers:` oder Zeilen ohne `cells:` | Fehler |
+| unbekanntes Feld in einem content-Item (z. B. `title:` in `box_grid`) | Fehler |
+| `role: closing` ohne `layout: split` | Fehler |
+| Title-Slides mit unterschiedlichen Sublines | Fehler |
+| doppelte Slide-IDs, unbekannte Views oder Kapitel | Fehler |
+| `statement` ohne `layout: wide` | Warnung |
+| mehr als eine Closing-Slide | Warnung |
+
+Die Liste gültiger content-Typen liest das Skript **aus dem Renderer-Quelltext**
+(`item_type == "…"`), nicht aus einer eigenen Kopie — sie kann damit nicht auseinanderlaufen.
+Kennt der Renderer einen Typ, für den hier noch kein Feld-Schema hinterlegt ist, gibt es eine
+Warnung statt falscher Sicherheit.
+
+Einzeln aufrufen: `uv run python <SKILL>/scripts/validate_slides.py`
+
+---
+
 ### 1c. Content-Item-Schema — Feldnamen exakt (Stand 2026-08-28)
 
 Der Renderer (`generate_html_from_json.py`) liest **feste** Feldnamen. Ein falscher Name wirft

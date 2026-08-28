@@ -39,6 +39,7 @@ wiederverwendbar, da sie ausschließlich relativ zum aktuellen Arbeitsverzeichni
 arbeiten:
 ```
 {SKILL_ROOT}/scripts/
+    ├─ validate_slides.py            ← Schema-Gate, laeuft automatisch vor dem Build
     ├─ archive_portfolio_artifacts.py
     ├─ generate_json_from_slides.py
     ├─ generate_html_from_json.py
@@ -309,6 +310,7 @@ Frage Kay: "Story-Phase abgeschlossen. Bitte einmal durchlesen — passt die Ker
 **Ablauf (nichts von Hand schreiben — die Scripts machen es):**
 ```bash
 SKILL_SCRIPTS={SKILL_ROOT}/scripts
+uv run python $SKILL_SCRIPTS/validate_slides.py                 # Schema-Gate (bricht bei Fehlern ab)
 uv run python $SKILL_SCRIPTS/archive_portfolio_artifacts.py    # Snapshot → public/archive/vN/
 uv run python $SKILL_SCRIPTS/generate_json_from_slides.py      # → public/json/storyline-*.json
 uv run python $SKILL_SCRIPTS/generate_html_from_json.py        # → public/{view}.html

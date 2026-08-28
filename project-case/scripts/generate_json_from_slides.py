@@ -13,6 +13,8 @@ Run: uv run python scripts/generate_json_from_slides.py
 """
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import yaml
@@ -107,6 +109,15 @@ def save_json(path: Path, data: dict) -> None:
 
 def main() -> None:
     registry = load_registry(SLIDES_PATH)
+    # Schema-Prüfung als Tor, nicht als Empfehlung (Kay 2026-08-28): falsche Feldnamen
+    # rendern still das Falsche, statt einen Fehler zu werfen. Deshalb hier hart davor.
+    validator = Path(__file__).resolve().parent / "validate_slides.py"
+    if validator.exists():
+        rc = subprocess.run([sys.executable, str(validator)]).returncode
+        if rc != 0:
+            raise SystemExit("\n❌ Build abgebrochen — slides.yaml zuerst korrigieren.")
+        print()
+
     print(f"📖 Read {SLIDES_PATH} ({len(registry['chapters'])} chapters)")
 
     JSON_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
