@@ -471,10 +471,10 @@ geändert hat), dann die Pipeline mechanisch neu laufen lassen:
 
 ```bash
 vim public/md/slides.yaml
-make portfolio     # = archive → json → html → index → md → matrix, siehe Mode "report"
+/project-case report   # = validate → archive → json → html → index → md → matrix
 ```
 
-Kein Skill-Modus nötig für diesen Fall — direkte Datei-Edits + `make portfolio` reichen.
+Kein Dialog-Modus nötig für diesen Fall — direkte Edits in `slides.yaml` + Mode `report` reichen.
 
 ### Fall B: Neue `slides.yaml` bauen oder größere inhaltliche Überarbeitung
 

@@ -167,7 +167,7 @@ H · AI Tools
 
 - **Notebooks:** Kommando `make notebooks` (oder jupyter lab)
 - **Dashboard:** `make precompute && make dashboard`
-- **Overview/StoryView/TechView:** `make portfolio` (generiert aus `public/md/slides.yaml`, siehe `build-pipeline.md`)
+- **Overview/StoryView/TechView:** `/project-case report` (generiert aus `public/md/slides.yaml`, siehe `build-pipeline.md`)
 - **Exports:** `python scripts/export_artifacts.py`
 
 ---
@@ -300,7 +300,7 @@ Wie weiß man ob es funktioniert?
 
 - **Hub:** Update bei jedem neuen Release
 - **Dashboard:** Auto (Streamlit Cloud) oder manuell (Plotly)
-- **Overview/StoryView/TechView:** Nach neuen Findings (`slides.yaml` editieren + `make portfolio`)
+- **Overview/StoryView/TechView:** Nach neuen Findings (`slides.yaml` editieren + `/project-case report`)
 - **Notebooks:** Fortlaufend (ist Livingdocument)
 - **communication-concept.md:** Nur wenn neue Erkenntnisse (jährlich prüfen)
 

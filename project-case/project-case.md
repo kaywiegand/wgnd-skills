@@ -26,7 +26,7 @@ Styleguide:       templates/styleguide.html
 **Aufruf:** `/project-case [mode]`
 **Modi:** `check` · `story` · `slides` · `report` · `full` · `audit-communication`
 (`json` war früher ein eigener Modus, ist aber nirgends mehr definiert — entfernt 2026-07-01;
-das mechanische JSON-Bauen passiert innerhalb von `report`/`make portfolio`.)
+das mechanische JSON-Bauen passiert innerhalb von `report`.)
 
 Lies den Modus aus `$ARGUMENTS`. Wenn kein Argument: frage "Welcher Modus?".
 
@@ -85,8 +85,12 @@ egal ob heute manuell oder künftig über einen `/project-case slides`-Modus —
 auftaucht? Dann `hub.headline_kpis_from` / `hub.view_cards` in `slides.yaml` konsistent halten.
 Details + Schema: `build-pipeline.md`, Abschnitt „generate_index_from_portfolio.py".
 
-**Ein-Befehl (empfohlen):** `make portfolio`
-→ archive → json → html → index → md → matrix (kompletter sicherer Lauf)
+**Ein Modus, nicht ein Makefile:** Mode `report` fährt die Kette in einem Rutsch —
+validate → archive → json → html → index → md → matrix.
+
+> **Es gibt kein `make portfolio`** (Kay 2026-08-28). Frühere Fassungen dieser Datei nannten
+> ein Makefile-Target, das in keinem Projekt existiert. Der Case wird über die Skill-Modi
+> gebaut, einzeln oder verkettet — nicht über ein Makefile.
 
 **Modi:**
 - `story` — portfolio.md aktualisieren (Input: Notebooks + MD-Files)
@@ -318,7 +322,7 @@ uv run python $SKILL_SCRIPTS/generate_index_from_portfolio.py  # → public/inde
 uv run python $SKILL_SCRIPTS/convert_json_to_md.py             # → public/md/{view}.md
 uv run python $SKILL_SCRIPTS/print_slide_matrix.py             # → public/md/slides-matrix.md (Audit)
 ```
-oder kurz: `make portfolio` (Makefile im Projekt kapselt die Skill-Pfade bereits)
+Immer aus dem Projekt-Root heraus, mit dem absoluten Skill-Pfad in `SKILL_SCRIPTS`.
 
 **Wichtig:**
 - `public/index.html` wird aus `{SKILL_ROOT}/templates/index-template.html` generiert
@@ -341,7 +345,7 @@ welchem Kapitel, für welche Views). Das Gegenstück zu `story`: `story` verdich
 zu Fakten (`portfolio.md`), `slides` verdichtet Fakten zu Präsentation (`slides.yaml`).
 
 Für die reine Mechanik danach (JSON/HTML aus einer fertigen `slides.yaml` bauen) siehe
-Mode `report` — das ist unverändert ein einziger `make portfolio`-Lauf, keine Dialog-Phase.
+Mode `report` — rein mechanisch, keine Dialog-Phase.
 
 **Schritt 0 — Bestehenden Stand prüfen (immer zuerst, nie überschreiben ohne zu fragen):**
 ```bash
@@ -420,7 +424,7 @@ Kay bestätigt (oder korrigiert) diese Tabelle explizit. Erst danach `slides.yam
 
 **Schritt 5 — Schreiben + nächster Schritt:**
 `public/md/slides.yaml` schreiben (neu oder aktualisiert). Dann vorschlagen:
-`make portfolio` ausführen, um JSON/HTML/Matrix zu regenerieren und das Ergebnis zu prüfen
+Mode `report` ausführen, um JSON/HTML/Matrix zu regenerieren und das Ergebnis zu prüfen
 (→ Mode `report`, rein mechanisch, keine weitere Rückfrage nötig).
 
 **Nicht Teil dieses Modus:** `.pptx`-Export — auf expliziten Wunsch von Kay zusätzlich via
@@ -438,7 +442,7 @@ Kay bestätigt (oder korrigiert) diese Tabelle explizit. Erst danach `slides.yam
 3. Führe `story` aus → warte auf Kay's Bestätigung der Kernthese
 4. Führe `slides` aus → Dialog-Modus mit Kapitel-Feedback-Schleife + Tabellen-Review
    (siehe Mode `slides` oben) — **kein automatischer Durchlauf**, `full` wartet hier auf Kay
-5. Führe `report` aus (= `make portfolio`: archive → json → html → index → md → matrix)
+5. Führe `report` aus (validate → archive → json → html → index → md → matrix)
 6. Erstelle git commit:
    `docs: portfolio prep — index.html + Views regeneriert`
 7. Aktualisiere PROCESS_LOG.md:
