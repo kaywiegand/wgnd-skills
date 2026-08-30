@@ -100,6 +100,40 @@ validate → archive → json → html → index → md → matrix.
 
 ---
 
+## Die drei Views — was jede leistet
+
+**Verbindlich seit 2026-08-29 (Kay).** Vorher schrieb jedes Projekt seine eigene
+Kartenbeschreibung, entsprechend unterschiedlich fielen die Views aus — bis hin zu einer
+TechView, die mit 100 % Slide-Anteil identisch zur StoryView war. Die Definition ist eine
+Portfolio-Entscheidung, keine Projektfrage.
+
+| View | Erzählt | Für wen | Anteil an der StoryView |
+| :--- | :--- | :--- | :--- |
+| **Overview** | Ausgangslage → Frage → Ergebnis → Empfehlung. **Keine Methodik.** | HR, Business, Stakeholder | ~30–50 % |
+| **TechView** | **Den Bauweg**: Aufbereitung → Features → Modellwahl → Evaluation → Ergebnis → Empfehlungen. Dieselbe Reihenfolge wie die Arbeit, mit technischer Tiefe. | Data Scientists, Tech Leads, Interviewer | ~60–85 % |
+| **StoryView** | Der vollständige Bogen **plus die erzählenden Kapitel**, die in der TechView nichts verloren haben (Überraschungen, Erkenntnis, Anwendung, Projektrahmen). | Portfolio, Data Peers | 100 % |
+
+**Die TechView ist kein Teilsatz der StoryView.** Referenz ist `zh-tram-flow`: dort hat die
+TechView eigene Kapitel (Baseline · Feature Engineering · Feature Importance · Evaluation),
+die StoryView hat eigene Erzählkapitel (Überraschungen · Erkenntnis · Anwendung ·
+Projektrahmen). Deshalb funktionieren dort 75 % — beide Views haben etwas, das die andere
+nicht hat.
+
+**Warnzeichen:** Liegt die TechView über ~85 % der StoryView, fehlen der StoryView ihre
+Erzählkapitel. Das ist der häufigere Fehler — nicht eine zu grosse TechView.
+
+**Was nicht in die TechView gehört:** eine eigene Definition davon, was „technisch" heisst.
+„Ist das Ergebnis belastbar?" ist Bestandteil jeder sauberen Arbeit und rechtfertigt keine
+eigene View-Dramaturgie. Die TechView zeigt, **wie gebaut wurde** — Prüfungen und Grenzen
+gehören als Kapitel dazu, nicht als Ersatz für den Bauweg.
+
+**Kartentexte** stehen als `DEFAULT_VIEW_CARDS` in `scripts/generate_index_from_portfolio.py`
+und gelten für alle Projekte. Ein Projekt darf einzelne Felder in `hub.view_cards`
+überschreiben (etwa den Stack in der TechView-Beschreibung), muss aber nicht — fehlende
+Felder greifen auf den Standard zurück.
+
+---
+
 ## Mode: check
 
 **Ziel:** Vollständiger Qualitäts-Audit. Nichts verändern — nur lesen und bewerten.

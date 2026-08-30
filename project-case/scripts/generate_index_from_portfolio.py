@@ -80,12 +80,64 @@ def count_slides(view: str) -> int:
     return sum(len(chapter["slides"]) for chapter in data["chapters"])
 
 
+# ── Kanonische View-Definitionen ───────────────────────────────────────────
+# Was Overview, TechView und StoryView leisten, ist eine Portfolio-Entscheidung
+# und keine Projektfrage. Die Karten auf dem Hub versprechen es dem Leser, also
+# stehen die Texte hier und nicht in jeder slides.yaml einzeln.
+#
+# Kay 2026-08-29: bis hierher schrieb jedes Projekt seine eigene Beschreibung,
+# entsprechend unterschiedlich fielen sie aus -- und mit ihnen die Vorstellung
+# davon, was eine TechView eigentlich zeigt.
+#
+#   Overview    Ausgangslage, Frage, Ergebnis, Empfehlung. Keine Methodik.
+#   TechView    Der Bauweg: Aufbereitung, Features, Modellwahl, Evaluation.
+#               Dieselbe Reihenfolge wie die Arbeit, mit technischer Tiefe.
+#   StoryView   Der vollstaendige Bogen inklusive der erzaehlenden Kapitel,
+#               die in der TechView nichts verloren haben.
+#
+# Ein Projekt darf einzelne Felder in hub.view_cards ueberschreiben -- etwa den
+# Stack in der TechView-Beschreibung. Fehlt ein Feld, greift der Standard hier.
+DEFAULT_VIEW_CARDS = {
+    "overview": {
+        "kicker": "Overview",
+        "label": "Basic Information",
+        "description": "Ergebnis und Handlungsempfehlungen für Stakeholder. "
+                       "Die kürzeste Fassung, ohne Methodik.",
+        "badge": "HR · Business",
+        "badge_class": "blue",
+    },
+    "techview": {
+        "kicker": "Tech View",
+        "label": "Technical Insights",
+        "description": "Technischer Deep-Dive für Data Scientists. Aufbereitung, "
+                       "Feature-Engineering, Modellauswahl und Evaluation im Detail.",
+        "badge": "Data Science",
+        "badge_class": "dark",
+    },
+    "storyview": {
+        "kicker": "Story View",
+        "label": "Detailed Description",
+        "description": "Der gesamte Weg von der Ausgangslage über die Analyse bis zu "
+                       "den Empfehlungen. Portfolio-Vollansicht.",
+        "badge": "Portfolio",
+        "badge_class": "purple",
+    },
+}
+
+
 def render_view_cards(registry: dict) -> str:
     hub = registry["hub"]
 
     html = ""
     for view in hub["view_order"]:
-        card = hub["view_cards"][view]
+        # Standard aus DEFAULT_VIEW_CARDS, projektspezifische Felder gewinnen.
+        card = {**DEFAULT_VIEW_CARDS.get(view, {}),
+                **hub.get("view_cards", {}).get(view, {})}
+        missing = [k for k in ("kicker", "label", "description", "badge", "badge_class")
+                   if k not in card]
+        if missing:
+            raise SystemExit(f"❌ view_cards['{view}']: {missing} fehlen und haben "
+                             f"keinen Standard in DEFAULT_VIEW_CARDS")
         n_slides = count_slides(view)
         slide_label = "Slide" if n_slides == 1 else "Slides"
         html += f'      <a href="{view}.html" class="view-card {view}">\n'
