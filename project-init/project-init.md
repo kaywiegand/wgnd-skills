@@ -215,15 +215,15 @@ node_modules/
 *(beide Pfade — Data-Projekte kommen hier wieder rein)*
 
 ```bash
-[ -f "{WORKSPACE_ROOT}/docs/PROJECTS.md" ] && echo "vorhanden" || echo "fehlt — Schritt überspringen"
+[ -f ~/Claude-Workflow/PROJECTS.md ] && echo "vorhanden" || echo "fehlt — Schritt überspringen"
 ```
 
 Existiert die Datei nicht (z.B. auf einem anderen Rechner ohne diese Konvention): Schritt überspringen, nicht anlegen, nicht fehlschlagen.
 
-Existiert sie: Lies `{WORKSPACE_ROOT}/docs/PROJECTS.md` und füge unter `## Aktiv` eine neue Zeile ein:
+Existiert sie: Lies `~/Claude-Workflow/PROJECTS.md` und füge unter `## Active and Planned` eine neue Zeile ein:
 
 ```
-| `[PROJECT_NAME]` | [PROJECT_TYPE] | 1 — Setup | 🟢 aktiv | — | → PROCESS_LOG |
+| [PROJECT_NAME] | [Kurzbeschreibung] | Aktiv | | | [nächster Schritt] | `Workspace/[PROJECT_NAME]` | [YYYY-MM-DD] |
 ```
 
 ---

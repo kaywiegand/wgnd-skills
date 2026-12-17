@@ -65,7 +65,7 @@ Feste Priorisierung — immer in dieser Reihenfolge:
 - `PROCESS_LOG.md` anlegen / aktualisieren
 
 ### 3c · Kohärenz
-- Phasen-Namen gegen `docs/CONVENTIONS.md` prüfen und angleichen
+- Phasen-Namen gegen `~/Claude-Workflow/docs/CONVENTIONS.md` prüfen und angleichen
 - README und Introduction-Notebook synchronisieren
 - ROADMAP: abgeschlossene Phasen markieren (`✅`)
 - Alle Notebooks in Introduction referenzieren
@@ -107,7 +107,7 @@ Feste Priorisierung — immer in dieser Reihenfolge:
 
 ```
 1. README Status updaten: "✅ Portfolio-ready"
-2. docs/PROJECTS.md updaten: Status auf "✅ portfolio-ready"
+2. ~/Claude-Workflow/PROJECTS.md updaten: Status auf "✅ portfolio-ready"
 3. PORTFOLIO_CHECK.md committen (bleibt im Repo als Nachweis)
 4. GitHub Repository:
    — Description setzen (= Elevator Pitch aus README)

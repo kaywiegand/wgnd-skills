@@ -22,7 +22,7 @@ Lies (falls vorhanden):
 - `BACKLOG.md` — offene Tasks
 
 Lies global:
-- `{WORKSPACE_ROOT}/docs/CONVENTIONS.md` — aktuelle Notebook-Konventionen
+- `~/Claude-Workflow/docs/CONVENTIONS.md` — aktuelle Notebook-Konventionen
 
 ---
 
@@ -478,7 +478,7 @@ git diff --stat HEAD
 
 ## Schritt 7 — Globale Workspace-Regeln
 
-Prüfe gegen `{WORKSPACE_ROOT}/CLAUDE.md`:
+Prüfe gegen `~/Claude-Workflow/rules/workspace.md`:
 
 - Sind alle MD-Files UPPERCASE?
 - Enthält PROCESS_LOG nur Pointer (keine Zahlen/Metriken kopiert)?

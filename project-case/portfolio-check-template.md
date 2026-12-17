@@ -51,7 +51,7 @@ Persona-Tags: `[HR]` Recruiter · `[HM]` Hiring Manager · `[DS]` Data Scientist
 
 - [ ] ⚠️ README und `00_introduction.ipynb` erzählen dieselbe Geschichte `[HM]`
 - [ ] ROADMAP und PROCESS_LOG sind synchron `[TL]`
-- [ ] Phasen-Namen stimmen mit `docs/CONVENTIONS.md` überein `[TL]`
+- [ ] Phasen-Namen stimmen mit `~/Claude-Workflow/docs/CONVENTIONS.md` überein `[TL]`
 - [ ] Alle Notebooks in `00_introduction.ipynb` referenziert `[HM]`
 - [ ] Headline-Ergebnis konsistent: README · Introduction · Reports `[HR · HM]`
 
